@@ -1,16 +1,30 @@
-# Responsive Design Tokens & Mobile-First CSS
+# Dynamic JavaScript DOM Logic & RESTful API Client
 
-## Files
-- `client/src/style.css` — design tokens, light/dark theme variables, Grid/Flexbox layout, focus styles and responsive breakpoints.
-- `client/src/index.html` — responsive dashboard demo with a working theme toggle.
+## Demo
+A product explorer powered by the public DummyJSON REST API.
 
 ## Run locally
-Open `client/src/index.html` in a browser, or use VS Code Live Server.
+Because this project uses JavaScript ES modules, do not open `index.html` directly with `file://`.
+From the `client/src` folder, run a local static server, for example:
+- VS Code: install/use Live Server and open `index.html`
+- Python: `python -m http.server 5500` then visit `http://localhost:5500`
 
-## Required viewport checks
-Use browser DevTools responsive mode and test widths: 320px, 768px, 1024px and 1440px.
-At each width, confirm cards reflow and the page has no horizontal scrollbar.
-Capture screenshots at each width and save them in `docs/evidence/` in your main repository.
+## Features
+- `js/api.js`: async/await fetch functions for products and categories.
+- `js/app.js`: live search with debounce, category tabs, sorting, DOM rendering and localStorage state.
+- Loading skeletons, accessible status/error banner, retry button and empty state.
+- Saved products and sort preference persist in localStorage.
+- Responsive layout for mobile, tablet and desktop.
 
-## Notes
-This is a static HTML/CSS demo that can be integrated into the existing client application. Replace demo labels/content with your project content as needed.
+## API
+DummyJSON endpoints: `/products`, `/products/search?q=...`, `/products/category-list`, and `/products/category/{slug}`.
+Internet access is required for live data.
+
+## Proof checklist
+- [ ] Search updates results without page reload.
+- [ ] Category tabs filter products.
+- [ ] Sorting changes product order.
+- [ ] Saved item count persists after refresh.
+- [ ] Loading skeleton appears while fetching.
+- [ ] Error banner and Retry control work when the API is unavailable.
+- [ ] Capture browser screenshots and add them to `docs/evidence/` in the main repository.
