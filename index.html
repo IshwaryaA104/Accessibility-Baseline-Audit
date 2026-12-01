@@ -1,22 +1,60 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Accessible Service Directory</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fc">
+  <title>Responsive Dashboard Demo</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <a href="/" aria-label="Accessible Service Directory home">Service Directory</a>
-  </header>
-  <main id="main-content">
-    <h1>Public services</h1>
-    <p>Starter page for the first accessible feature slice.</p>
-    <label for="service-search">Search services</label>
-    <input id="service-search" name="q" type="search">
-    <ul>
-      <li><a href="#service-example">Example service (replace with API data)</a></li>
-    </ul>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">D</span><span>Dashboard UI</span></div>
+      <div class="topbar-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">Switch theme</button>
+      </div>
+    </header>
+    <section class="welcome" aria-labelledby="pageTitle">
+      <p class="eyebrow">OVERVIEW</p>
+      <h1 id="pageTitle">Welcome back!</h1>
+      <p class="subtitle">A mobile-first dashboard built with CSS Grid, Flexbox and design tokens.</p>
+    </section>
+    <section class="dashboard-grid" aria-label="Dashboard summary">
+      <article class="card">
+        <p class="card-label">Active projects</p><p class="card-value">08</p><p class="card-note">+2 this month</p>
+      </article>
+      <article class="card">
+        <p class="card-label">Tasks completed</p><p class="card-value">124</p><p class="card-note">On track</p>
+      </article>
+      <article class="card">
+        <p class="card-label">Team members</p><p class="card-value">12</p><p class="card-note">Across 3 teams</p>
+      </article>
+      <article class="card">
+        <p class="card-label">Progress</p><p class="card-value">76%</p><p class="card-note">+8% this week</p>
+      </article>
+      <article class="card card--wide panel">
+        <h2>Recent activity</h2>
+        <ul class="activity-list">
+          <li class="activity-item"><span><span class="activity-title">Website audit</span><br><span class="activity-meta">Accessibility review updated</span></span><span class="status">Done</span></li>
+          <li class="activity-item"><span><span class="activity-title">Responsive layout</span><br><span class="activity-meta">Mobile and tablet styles</span></span><span class="status">In progress</span></li>
+          <li class="activity-item"><span><span class="activity-title">Documentation</span><br><span class="activity-meta">Architecture notes prepared</span></span><span class="status">Ready</span></li>
+        </ul>
+      </article>
+      <article class="card panel">
+        <h2>Design system</h2>
+        <p class="subtitle">Reusable colors, spacing, typography and radius tokens keep the interface consistent.</p>
+      </article>
+    </section>
   </main>
+  <script>
+    const toggle = document.querySelector("#themeToggle");
+    toggle.addEventListener("click", () => {
+      const dark = document.documentElement.dataset.theme !== "dark";
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      toggle.setAttribute("aria-pressed", String(dark));
+      toggle.textContent = dark ? "Switch to light" : "Switch to dark";
+    });
+  </script>
 </body>
 </html>
